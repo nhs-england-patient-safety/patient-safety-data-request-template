@@ -8,6 +8,8 @@ if(purrr::is_empty(db_list)){
 # Formatting Excel workbook
 message('Formatting Excel workbook...')
 
+# search terms to highlight in Excel
+excel_highlight_terms <- as.character(stats::na.omit(unlist(text_terms)))
 
 # Create a new workbook
 wb <- openxlsx::createWorkbook()
@@ -201,7 +203,7 @@ openxlsx::addStyle(wb, "Search strategy", openxlsx::createStyle(halign = 'right'
 
 
 
-
+data_sheets <- list()
 
 # Add worksheets ----------------------------------------------------------
 
@@ -400,6 +402,11 @@ for (i in db_list) {
                               data_table= df_sampled_pt_level, 
                               table_start_row = table_start_row)
       
+      data_sheets[[data_sheet_name]] <- list(
+        data = df_sampled_pt_level,
+        start_row = table_start_row + 1
+      )
+      
     }else{
       message("incident_level_required not valid. Only the summary sheet has been added.")
   }
@@ -428,8 +435,44 @@ openxlsx::saveWorkbook(wb,
              file = tf,
              overwrite = T)
 
+# highlight text search matches
+if (highlight_text_terms == "yes" && length(excel_highlight_terms) > 0) {
+  
+  wb2 <- openxlsx2::wb_load(tf)
+  
+  for (sheet in names(data_sheets)) {
+    
+    # only check character columns
+    for (col in which(vapply(data_sheets[[sheet]]$data, is.character, logical(1)))) {
+      
+      text <- data_sheets[[sheet]]$data[[col]]
+      hits <- which(stringr::str_detect(text, paste(excel_highlight_terms, collapse = "|")))
+      
+      if (length(hits) == 0) next
+      
+      text[hits] <- vapply(text[hits], highlight_text, character(1), terms = excel_highlight_terms)
+      
+      wb2$add_data(
+        sheet = sheet,
+        x = text,
+        start_row = data_sheets[[sheet]]$start_row,
+        start_col = col,
+        col_names = FALSE,
+        na = NULL # leave missing values blank, not #N/A
+      )
+    }
+  }
+  
+  openxlsx2::wb_save(wb2, tf, overwrite = TRUE)
+}
+
 if (write_to_sp) {
   source('R/output/microsoft365R.R')
 } else {
-  openxlsx::saveWorkbook(wb, file=stringr::str_glue("output/{workbook_title}"))
+  
+  file.copy(
+    tf,
+    stringr::str_glue("output/{workbook_title}"),
+    overwrite = TRUE
+  )
 }
