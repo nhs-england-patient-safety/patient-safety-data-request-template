@@ -27,6 +27,7 @@
 #' @param sampling_strategy Character. One of "default", "FOI", or "none"
 #' @param include_term_tally_table Character. "yes" or "no"
 #' @param incident_level_required Character. "yes" or "no"
+#' @param highlight_text_terms Character. Text terms to highlight in output
 #' @param write_to_sp Logical. Write to SharePoint?
 #' @param list_of_tables_to_create_nrls List. Table specifications for NRLS
 #' @param list_of_tables_to_create_lfpse List. Table specifications for LFPSE
@@ -65,6 +66,7 @@ run_data_request <- function(
   # output configuration
   include_term_tally_table,
   incident_level_required,
+  highlight_text_terms,
   write_to_sp,
   
   # table specifications
@@ -93,6 +95,7 @@ run_data_request <- function(
   assign("sampling_strategy", sampling_strategy, envir = .GlobalEnv)
   assign("include_term_tally_table", include_term_tally_table, envir = .GlobalEnv)
   assign("incident_level_required", incident_level_required, envir = .GlobalEnv)
+  assign("highlight_text_terms", highlight_text_terms, envir = .GlobalEnv)
   assign("write_to_sp", write_to_sp, envir = .GlobalEnv)
   assign("list_of_tables_to_create_nrls", list_of_tables_to_create_nrls, envir = .GlobalEnv)
   assign("list_of_tables_to_create_lfpse", list_of_tables_to_create_lfpse, envir = .GlobalEnv)
