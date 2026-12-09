@@ -56,7 +56,7 @@ highlight_text <- function(text, terms, ignore_case = FALSE, font = "Arial") {
       openxlsx2::fmt_txt(
         piece,
         bold = is_match,
-        color = if (is_match) openxlsx2::wb_color("red"),
+        color = if (is_match) openxlsx2::wb_color("#B40000"),
         font = font
       )
     },
