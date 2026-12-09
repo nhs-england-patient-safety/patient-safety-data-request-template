@@ -50,8 +50,8 @@ cols_to_extract <- "default"
 
 Define categorical filters for each database.
 
--   Wrap filter expressions in `expr()`.
--   Set to `0` for no filter.
+- Wrap filter expressions in `expr()`.
+- Set to `0` for no filter.
 
 `translate_categorical_string()` translates filters from the codes used to access the database to more human-readable code. It splits up filters by `&` (AND) or `|` (OR) and translates each filter one by one.
 
@@ -136,6 +136,8 @@ include_term_tally_table <- "yes"
 
 incident_level_required <- "yes"
 
+highlight_text_terms <- "yes"
+
 write_to_sp <- TRUE
 ```
 
@@ -211,6 +213,7 @@ results <- run_data_request(
   # output configuration
   include_term_tally_table = include_term_tally_table,
   incident_level_required = incident_level_required,
+  highlight_text_terms = highlight_text_terms,
   write_to_sp = write_to_sp,
   
   # table specifications

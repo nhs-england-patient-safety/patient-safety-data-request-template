@@ -74,7 +74,7 @@ required_packages <- c(
   # file paths
   "here", 
   # excel output
-  "openxlsx"
+  "openxlsx", "openxlsx2"
 )
 
 # load packages quietly
@@ -124,6 +124,7 @@ source_files(
     "R/utils/lookup_utils.R",
     "R/utils/excel_tables.R",
     "R/utils/excel_formatting.R",
+    "R/utils/excel_text_highlighting.R",
     "R/utils/data_transformation.R",
     "R/utils/text_formatting.R",
     "R/utils/validation_helpers.R"
